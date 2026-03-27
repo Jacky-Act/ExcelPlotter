@@ -1,0 +1,43 @@
+﻿<Window x:Class="ExcelPlotter.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ScottPlot="clr-namespace:ScottPlot.WPF;assembly=ScottPlot.WPF"
+        Title="Excel数据可视化" Height="600" Width="900"
+        Icon="pack://application:,,,/Images/logo.ico">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <WrapPanel Grid.Row="0" Margin="10" VerticalAlignment="Center">
+            <Button Content="导入Excel文件" Padding="10,5" Margin="0,0,10,0" Command="{Binding ImportCommand}"/>
+
+            <TextBlock Text="{Binding FilePath, TargetNullValue='未选择文件...', FallbackValue='未选择文件...'}" 
+           VerticalAlignment="Center" Margin="0,0,20,0" Foreground="DarkGray" ToolTip="{Binding FilePath}"/>
+
+            <TextBlock Text="表头所在行：" VerticalAlignment="Center" Margin="0,0,5,0"/>
+            <TextBox Text="{Binding HeaderRow, UpdateSourceTrigger=PropertyChanged}" 
+             Width="35" VerticalContentAlignment="Center" Margin="0,0,15,0"/>
+
+            <TextBlock Text="选择Y值列：" VerticalAlignment="Center" Margin="0,0,5,0"/>
+            <ComboBox ItemsSource="{Binding AvailableColumns}" 
+              SelectedItem="{Binding SelectedColumn}"
+              DisplayMemberPath="ColumnName" 
+              MinWidth="100" Margin="0,0,20,0" VerticalContentAlignment="Center">
+                <ComboBox.ItemContainerStyle>
+                    <Style TargetType="ComboBoxItem">
+                        <Setter Property="IsEnabled" Value="{Binding IsSelectable}"/>
+                    </Style>
+                </ComboBox.ItemContainerStyle>
+            </ComboBox>
+
+            <Button Content="生成图表" Padding="15,5" Background="#FF007ACC" Foreground="White" 
+            Command="{Binding PlotCommand}"/>
+        </WrapPanel>
+
+        <Border Grid.Row="1" Margin="10,0,10,10" BorderBrush="LightGray" BorderThickness="1">
+            <ScottPlot:WpfPlot x:Name="MainPlot"/>
+        </Border>
+    </Grid>
+</Window>
