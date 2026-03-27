@@ -361,3 +361,11 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# --- Custom Project Ignores ---
+
+# 忽略 Inno Setup 生成的安装包输出文件夹
+[Oo]utput/
+
+# 忽略 Inno Setup 脚本文件（如果你不希望脚本上传到 GitHub）
+ExcelPlotter_Setup.iss
